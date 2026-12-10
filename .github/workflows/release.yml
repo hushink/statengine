@@ -65,6 +65,7 @@ jobs:
             statengine-persist-mongodb statengine-typestate statengine
           do
             status=$(curl -s -o /dev/null -w "%{http_code}" \
+              -A "statengine-release-ci (https://github.com/hushink/statengine)" \
               "https://crates.io/api/v1/crates/$crate")
             case "$status" in
               200) ;;
