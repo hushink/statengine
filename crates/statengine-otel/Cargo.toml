@@ -1,0 +1,13 @@
+[package]
+name = "statengine-otel"
+description = "Tracing, metrics, and health telemetry for statengine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+statengine-core = { version = "0.0.1", path = "../statengine-core" }
+tracing.workspace = true

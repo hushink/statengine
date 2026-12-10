@@ -1,0 +1,14 @@
+error: chart requires a `initial` field
+  --> tests/ui/missing_initial.rs:24:18
+   |
+24 |       let _model = statemachine! {
+   |  __________________^
+25 | |         context: (),
+26 | |         state: State,
+27 | |         event: Ev,
+...  |
+30 | |         },
+31 | |     };
+   | |_____^
+   |
+   = note: this error originates in the macro `statemachine` (in Nightly builds, run with -Z macro-backtrace for more info)

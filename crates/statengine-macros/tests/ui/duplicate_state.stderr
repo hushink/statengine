@@ -1,0 +1,5 @@
+error: state `State :: A` is declared more than once
+  --> tests/ui/duplicate_state.rs:31:13
+   |
+31 |             State::A => {},
+   |             ^^^^^

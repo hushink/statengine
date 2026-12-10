@@ -1,0 +1,24 @@
+[package]
+name = "statengine-distributed"
+description = "Cluster ensemble coordination for statengine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+etcd = ["dep:ureq", "dep:base64", "dep:serde", "dep:serde_json", "statengine-core/serde"]
+redis = ["dep:redis", "dep:serde", "dep:serde_json", "statengine-core/serde"]
+
+[dependencies]
+statengine-core = { version = "0.0.1", path = "../statengine-core" }
+base64 = { workspace = true, optional = true }
+redis = { workspace = true, optional = true }
+serde = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+ureq = { workspace = true, optional = true }
+
+[dev-dependencies]
+sha1_smol = "1"

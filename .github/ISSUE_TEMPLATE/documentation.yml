@@ -1,0 +1,37 @@
+name: Documentation issue
+description: Report missing, incorrect, or outdated documentation
+title: "[Docs]: "
+labels: ["type: docs", "status: needs triage", "area: docs"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Document or page
+      description: Link the file or section, for example README.md, docs/guide.md, or a Rustdoc page.
+      placeholder: "docs/api.md#persistence"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing?
+      description: Quote the current text or describe the gap.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested change
+      description: Describe or paste the corrected wording or example.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I checked the latest documentation on the default branch.
+          required: true

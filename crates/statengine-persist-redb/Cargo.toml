@@ -1,0 +1,18 @@
+[package]
+name = "statengine-persist-redb"
+description = "redb-backed snapshot persister for statengine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+statengine-core = { version = "0.0.1", path = "../statengine-core", features = ["serde"] }
+redb.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

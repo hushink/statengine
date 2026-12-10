@@ -1,0 +1,87 @@
+name: Bug report
+description: Report a reproducible defect in statengine
+title: "[Bug]: "
+labels: ["type: bug", "status: needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please search existing issues first, and
+        remove tokens or personal data from logs and code samples.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened, and what did you expect?
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: statengine version
+      description: The crate version, release tag, or commit SHA.
+      placeholder: "0.0.1 or commit SHA"
+    validations:
+      required: true
+
+  - type: input
+    id: rust_version
+    attributes:
+      label: Rust version
+      description: Output of `rustc --version`.
+      placeholder: "rustc 1.95.0 (XXXXXXXXX 2026-XX-XX)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: features
+    attributes:
+      label: Feature flags and build configuration
+      description: List enabled statengine features and any `no_std` configuration.
+      placeholder: |
+        features = ["std", "macros", "serde", "tokio"]
+        target = x86_64-unknown-linux-gnu
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: A small model, event sequence, or repository that shows the problem.
+      render: rust
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or backtrace
+      description: Paste the panic, `SendReport`, or tracing output. Remove secrets.
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: I can reproduce this on the latest commit or release.
+          required: true

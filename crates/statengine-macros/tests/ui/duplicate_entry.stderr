@@ -1,0 +1,5 @@
+error: duplicate `entry` action for state
+  --> tests/ui/duplicate_entry.rs:32:17
+   |
+32 |                 entry: |_, _| Ok(()),
+   |                 ^^^^^

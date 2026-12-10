@@ -1,0 +1,100 @@
+# Source of truth for repository labels.
+# Managed by .github/workflows/labels.yml. Rename a label with `from_name`
+# instead of deleting and recreating it, so issue assignments survive.
+
+# Type: one per issue or pull request.
+- name: "type: bug"
+  color: "#d73a4a"
+  description: "Reports a defect or incorrect behavior"
+
+- name: "type: feature"
+  color: "#a2eeef"
+  description: "Requests or adds a user-facing capability"
+
+- name: "type: docs"
+  color: "#0075ca"
+  description: "Improves documentation, guides, or examples"
+
+- name: "type: chore"
+  color: "#cfd3d7"
+  description: "Maintenance, refactoring, or tooling changes"
+
+- name: "type: security"
+  color: "#b60205"
+  description: "Tracks a vulnerability or hardening task"
+
+# Status: keep the triage flow short.
+- name: "status: needs triage"
+  color: "#fbca04"
+  description: "Awaiting maintainer review and categorization"
+
+- name: "status: confirmed"
+  color: "#0e8a16"
+  description: "Reproduced or accepted by a maintainer"
+
+- name: "status: blocked"
+  color: "#d93f0b"
+  description: "Cannot proceed until an external blocker is resolved"
+
+- name: "status: waiting for author"
+  color: "#f9d0c4"
+  description: "Waiting for more information from the reporter"
+
+# Priority: one per issue when scheduled.
+- name: "priority: high"
+  color: "#b60205"
+  description: "Should be addressed in the current cycle"
+
+- name: "priority: medium"
+  color: "#fbca04"
+  description: "Important but not urgent"
+
+- name: "priority: low"
+  color: "#0e8a16"
+  description: "Schedule when capacity allows"
+
+# Area: mirrors the workspace and adapters.
+- name: "area: core"
+  color: "#5319e7"
+  description: "Engine, model building, runtime, and validation"
+
+- name: "area: macros"
+  color: "#6f42c1"
+  description: "statemachine! chart macro and Event derive"
+
+- name: "area: persistence"
+  color: "#1d76db"
+  description: "Snapshots, Persister backends, factory, and service"
+
+- name: "area: distributed"
+  color: "#0052cc"
+  description: "Ensembles, leases, and distributed service"
+
+- name: "area: adapters"
+  color: "#006b75"
+  description: "tokio, serde, scxml, compose, journal, otel, auth, typestate"
+
+- name: "area: docs"
+  color: "#0075ca"
+  description: "README, guides, API reference, and examples"
+
+- name: "area: ci"
+  color: "#c2e0c6"
+  description: "GitHub Actions, releases, and tooling"
+
+- name: "area: performance"
+  color: "#d4c5f9"
+  description: "Benchmarks, allocations, and hot-path latency"
+
+- name: "area: no_std"
+  color: "#bfd4f2"
+  description: "no_std and alloc-only builds"
+
+# Contributor labels use GitHub's exact names.
+- name: "good first issue"
+  color: "#7057ff"
+  description: "Good for first-time contributors"
+
+- name: "help wanted"
+  color: "#008672"
+  description: "Extra attention from the community is welcome"

@@ -1,0 +1,18 @@
+[package]
+name = "statengine-test"
+description = "Test harness and scenario plans for statengine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+trybuild = ["dep:trybuild"]
+proptest = ["dep:proptest"]
+
+[dependencies]
+statengine-core = { version = "0.0.1", path = "../statengine-core" }
+proptest = { workspace = true, optional = true }
+trybuild = { workspace = true, optional = true }

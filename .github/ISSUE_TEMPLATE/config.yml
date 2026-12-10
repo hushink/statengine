@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/hushink/statengine/security/advisories/new
+    about: Please report vulnerabilities privately; do not open a public issue.
+  - name: Read the documentation
+    url: https://github.com/hushink/statengine/blob/master/docs/README.md
+    about: Installation, usage guide, API reference, and adapter cookbook.
+  - name: Usage questions and ideas
+    url: https://github.com/hushink/statengine/discussions
+    about: Ask usage questions and share ideas in Discussions.

@@ -1,0 +1,5 @@
+error: initial state `State :: Missing` is not declared in this chart
+  --> tests/ui/unknown_initial.rs:28:18
+   |
+28 |         initial: State::Missing,
+   |                  ^^^^^

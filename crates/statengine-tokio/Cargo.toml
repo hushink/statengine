@@ -1,0 +1,18 @@
+[package]
+name = "statengine-tokio"
+description = "Tokio adapters for statengine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+statengine-core = { version = "0.0.1", path = "../statengine-core" }
+statengine-distributed = { version = "0.0.1", path = "../statengine-distributed" }
+tokio.workspace = true
+tokio-util.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }

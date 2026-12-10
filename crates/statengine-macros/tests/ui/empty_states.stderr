@@ -1,0 +1,14 @@
+error: chart must declare at least one state
+  --> tests/ui/empty_states.rs:24:18
+   |
+24 |       let _model = statemachine! {
+   |  __________________^
+25 | |         context: (),
+26 | |         state: State,
+27 | |         event: Ev,
+28 | |         initial: State::A,
+29 | |         states: {},
+30 | |     };
+   | |_____^
+   |
+   = note: this error originates in the macro `statemachine` (in Nightly builds, run with -Z macro-backtrace for more info)

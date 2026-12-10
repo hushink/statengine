@@ -1,0 +1,27 @@
+[package]
+name = "statengine-core"
+description = "Core state machine engine for statengine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+default = ["std"]
+std = []
+no_std = ["dep:hashbrown"]
+serde = ["dep:serde"]
+
+[dependencies]
+serde = { workspace = true, optional = true }
+hashbrown = { workspace = true, optional = true }
+smallvec.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+
+[[bench]]
+name = "simple_transition"
+harness = false

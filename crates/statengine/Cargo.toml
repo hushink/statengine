@@ -1,0 +1,80 @@
+[package]
+name = "statengine"
+description = "Single-crate facade for the statengine state machine library"
+readme = "README.md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+statengine-core = { version = "0.0.1", path = "../statengine-core", default-features = false }
+statengine-macros = { version = "0.0.1", path = "../statengine-macros", optional = true }
+statengine-serde = { version = "0.0.1", path = "../statengine-serde", optional = true }
+statengine-test = { version = "0.0.1", path = "../statengine-test", optional = true }
+statengine-tokio = { version = "0.0.1", path = "../statengine-tokio", optional = true }
+statengine-otel = { version = "0.0.1", path = "../statengine-otel", optional = true }
+statengine-auth = { version = "0.0.1", path = "../statengine-auth", optional = true }
+statengine-scxml = { version = "0.0.1", path = "../statengine-scxml", optional = true }
+statengine-compose = { version = "0.0.1", path = "../statengine-compose", optional = true }
+statengine-journal = { version = "0.0.1", path = "../statengine-journal", optional = true }
+statengine-distributed = { version = "0.0.1", path = "../statengine-distributed", optional = true }
+statengine-persist-redb = { version = "0.0.1", path = "../statengine-persist-redb", optional = true }
+statengine-persist-redis = { version = "0.0.1", path = "../statengine-persist-redis", optional = true }
+statengine-persist-mysql = { version = "0.0.1", path = "../statengine-persist-mysql", optional = true }
+statengine-persist-postgres = { version = "0.0.1", path = "../statengine-persist-postgres", optional = true }
+statengine-persist-mongodb = { version = "0.0.1", path = "../statengine-persist-mongodb", optional = true }
+statengine-typestate = { version = "0.0.1", path = "../statengine-typestate", optional = true }
+
+[dev-dependencies]
+serde.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+
+[features]
+default = ["std", "macros"]
+std = ["statengine-core/std"]
+no_std = ["statengine-core/no_std"]
+macros = ["dep:statengine-macros"]
+serde = ["dep:statengine-serde", "statengine-core/serde"]
+test = ["dep:statengine-test"]
+test-trybuild = ["test", "statengine-test/trybuild"]
+test-proptest = ["test", "statengine-test/proptest"]
+tokio = ["dep:statengine-tokio"]
+otel = ["dep:statengine-otel"]
+auth = ["dep:statengine-auth"]
+scxml = ["dep:statengine-scxml"]
+compose = ["dep:statengine-compose"]
+journal = ["dep:statengine-journal"]
+distributed = ["dep:statengine-distributed"]
+distributed-redis = ["distributed", "statengine-distributed/redis"]
+distributed-etcd = ["distributed", "statengine-distributed/etcd"]
+persist-redb = ["dep:statengine-persist-redb"]
+persist-redis = ["dep:statengine-persist-redis"]
+persist-mysql = ["dep:statengine-persist-mysql"]
+persist-postgres = ["dep:statengine-persist-postgres"]
+persist-mongodb = ["dep:statengine-persist-mongodb"]
+typestate = ["dep:statengine-typestate"]
+full = [
+    "std",
+    "macros",
+    "serde",
+    "test",
+    "tokio",
+    "otel",
+    "auth",
+    "scxml",
+    "compose",
+    "journal",
+    "distributed",
+    "distributed-redis",
+    "distributed-etcd",
+    "persist-redb",
+    "persist-redis",
+    "persist-mysql",
+    "persist-postgres",
+    "persist-mongodb",
+    "typestate",
+]

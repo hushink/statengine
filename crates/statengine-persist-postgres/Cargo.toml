@@ -1,0 +1,18 @@
+[package]
+name = "statengine-persist-postgres"
+description = "PostgreSQL-backed snapshot persister for statengine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+integration = []
+
+[dependencies]
+statengine-core = { version = "0.0.1", path = "../statengine-core", features = ["serde"] }
+postgres.workspace = true
+serde.workspace = true
+serde_json.workspace = true

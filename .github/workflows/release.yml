@@ -1,0 +1,103 @@
+name: Release
+
+on:
+  push:
+    branches: [master, main]
+
+permissions:
+  contents: write
+
+jobs:
+  release-pr:
+    name: Release PR
+    runs-on: ubuntu-latest
+    if: github.repository_owner == 'hushink'
+    permissions:
+      contents: write
+      pull-requests: write
+    concurrency:
+      group: release-plz-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable branch
+      - name: Run release-plz release-pr
+        uses: release-plz/action@66b324fd6c72d05d2a08568492ecdd62bfb8a62b # v0.5.148
+        with:
+          command: release-pr
+        env:
+          # PAT so the release PR and release tags can trigger other workflows.
+          GITHUB_TOKEN: ${{ secrets.RELEASE_PLZ_TOKEN }}
+
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    if: github.repository_owner == 'hushink'
+    permissions:
+      contents: write
+      pull-requests: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable branch
+
+      # crates.io cannot bootstrap a brand-new crate with OIDC: trusted
+      # publishing only works after each crate exists. Until every crate is on
+      # crates.io, publish with a one-time CARGO_REGISTRY_TOKEN. Once they all
+      # exist, the trusted-publishing path takes over automatically.
+      - name: Check crates.io bootstrap state
+        id: registry
+        shell: bash
+        run: |
+          missing=0
+          for crate in \
+            statengine-core statengine-macros statengine-serde statengine-test \
+            statengine-tokio statengine-otel statengine-auth statengine-scxml \
+            statengine-compose statengine-journal statengine-distributed \
+            statengine-persist-redb statengine-persist-redis \
+            statengine-persist-mysql statengine-persist-postgres \
+            statengine-persist-mongodb statengine-typestate statengine
+          do
+            status=$(curl -s -o /dev/null -w "%{http_code}" \
+              "https://crates.io/api/v1/crates/$crate")
+            case "$status" in
+              200) ;;
+              404) missing=1 ;;
+              *)
+                echo "crates.io returned HTTP $status for $crate" >&2
+                exit 1
+                ;;
+            esac
+          done
+          if [ "$missing" -eq 1 ]; then
+            echo "first_release=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "first_release=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish first release with a crates.io token
+        if: steps.registry.outputs.first_release == 'true'
+        uses: release-plz/action@66b324fd6c72d05d2a08568492ecdd62bfb8a62b # v0.5.148
+        with:
+          command: release
+        env:
+          # PAT so the release PR and release tags can trigger other workflows.
+          GITHUB_TOKEN: ${{ secrets.RELEASE_PLZ_TOKEN }}
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+
+      - name: Publish with crates.io trusted publishing
+        if: steps.registry.outputs.first_release == 'false'
+        uses: release-plz/action@66b324fd6c72d05d2a08568492ecdd62bfb8a62b # v0.5.148
+        with:
+          command: release
+        env:
+          # No CARGO_REGISTRY_TOKEN: release-plz exchanges the GitHub OIDC
+          # token for a short-lived crates.io token.
+          # PAT so the release PR and release tags can trigger other workflows.
+          GITHUB_TOKEN: ${{ secrets.RELEASE_PLZ_TOKEN }}

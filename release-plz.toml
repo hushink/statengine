@@ -1,0 +1,82 @@
+[workspace]
+# Publish only after the release PR is merged (GitHub only).
+release_always = false
+changelog_update = true
+semver_check = true
+pr_branch_prefix = "release-plz-"
+pr_labels = ["type: chore", "area: ci"]
+publish_timeout = "30m"
+
+# The facade and every internal crate are released in lockstep, so path
+# dependency requirements and the published facade always agree.
+[[package]]
+name = "statengine"
+version_group = "statengine"
+
+[[package]]
+name = "statengine-core"
+version_group = "statengine"
+
+[[package]]
+name = "statengine-macros"
+version_group = "statengine"
+
+[[package]]
+name = "statengine-serde"
+version_group = "statengine"
+
+[[package]]
+name = "statengine-test"
+version_group = "statengine"
+
+[[package]]
+name = "statengine-tokio"
+version_group = "statengine"
+
+[[package]]
+name = "statengine-otel"
+version_group = "statengine"
+
+[[package]]
+name = "statengine-auth"
+version_group = "statengine"
+
+[[package]]
+name = "statengine-scxml"
+version_group = "statengine"
+
+[[package]]
+name = "statengine-compose"
+version_group = "statengine"
+
+[[package]]
+name = "statengine-journal"
+version_group = "statengine"
+
+[[package]]
+name = "statengine-distributed"
+version_group = "statengine"
+
+[[package]]
+name = "statengine-persist-redb"
+version_group = "statengine"
+
+[[package]]
+name = "statengine-persist-redis"
+version_group = "statengine"
+
+[[package]]
+name = "statengine-persist-mysql"
+version_group = "statengine"
+
+[[package]]
+name = "statengine-persist-postgres"
+version_group = "statengine"
+
+[[package]]
+name = "statengine-persist-mongodb"
+version_group = "statengine"
+
+[[package]]
+name = "statengine-typestate"
+version_group = "statengine"

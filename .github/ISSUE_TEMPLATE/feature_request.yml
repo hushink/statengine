@@ -1,0 +1,64 @@
+name: Feature request
+description: Suggest a capability, API, or behavior for statengine
+title: "[Feature]: "
+labels: ["type: feature", "status: needs triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do that statengine cannot do today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior or API you want. Include a small usage sketch if possible.
+      render: rust
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds, other designs, or other libraries you considered.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of the library does this affect? Maintainers apply the matching area label.
+      options:
+        - core (engine, model, builder, runtime)
+        - macros
+        - persistence
+        - distributed
+        - adapters (tokio, serde, scxml, compose, journal, otel, auth, typestate)
+        - docs
+        - no_std
+        - performance
+        - CI and tooling
+        - Other
+    validations:
+      required: false
+
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: API and compatibility impact
+      description: Would this change public API, feature flags, snapshot format, or model fingerprints?
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and discussions.
+          required: true

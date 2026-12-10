@@ -1,0 +1,5 @@
+error: transition target `State :: Missing` is not declared in this chart
+  --> tests/ui/unknown_target.rs:31:27
+   |
+31 |                 on Key => State::Missing,
+   |                           ^^^^^
