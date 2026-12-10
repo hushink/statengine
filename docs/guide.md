@@ -23,15 +23,14 @@ synchronous core. The core never performs I/O.
 
 ## 2. Setup
 
-```toml
-[dependencies]
-statengine = "0.0.1"
+```sh
+cargo add statengine
 ```
 
 The defaults are `std` and `macros`. Add features for the adapters you use:
 
-```toml
-statengine = { version = "0.0.1", features = ["serde", "tokio"] }
+```sh
+cargo add statengine --features serde,tokio
 ```
 
 ## 3. A workflow you can run

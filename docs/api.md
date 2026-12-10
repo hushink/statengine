@@ -584,8 +584,8 @@ discipline for root-region state changes.
 
 ## 8. `no_std`
 
-```toml
-statengine = { version = "0.0.1", default-features = false, features = ["no_std", "macros"] }
+```sh
+cargo add statengine --no-default-features --features no_std,macros
 ```
 
 Available in `no_std + alloc`: core model/builder/runtime, events, timers,

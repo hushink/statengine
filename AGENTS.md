@@ -959,7 +959,9 @@ trait Persister {
   - PR 模板 Summary 增加 Conventional Commit 标题提示，供 release-plz 计算版本
   - 验证：`release-plz.toml` 可解析；18 个 package 与 `cargo metadata` 完全一致；release PR 标签存在于 labels.yml；workflow YAML 可解析；所有 action 均为 40 位 SHA；release job 具备 `id-token: write` 与 `pull-requests: read`
   - 仓库设置要求：默认分支保护为必须 PR 合并；release PR 必须使用 merge commit（不要 squash）；Settings → Actions → General 允许 GitHub Actions 创建/批准 PR；添加 fine-grained PAT secret `RELEASE_PLZ_TOKEN`（Contents read/write + Pull requests read/write，仓库仅 `hushink/statengine`）；添加 `CARGO_REGISTRY_TOKEN` secret 供首次发布；首次成功后为 18 个 crate 配置 trusted publishing，随后可删除 cargo token secret
-  - 已知边界：PAT 过期或撤销会导致 release PR/release 失败，需轮换 secret；PAT 所有者会成为 release PR/commit 作者；首次发布版本可能由 release-plz 从 0.0.1 提升，发布后需同步 README/docs 版本；仓库无提交/远端，workflow 未实跑
+  - 仓库运维（2026-12-10）：`main` 分支保护要求 PR + 14 个 CI check（strict，管理员同样受限）；禁止 force push/删除；required conversation resolution；仅允许 merge commit（squash/rebase 已关闭）
+  - CI 实跑修复（2026-12-10）：release bootstrap 的 crates.io 探测补充 `User-Agent`（默认 curl UA 返回 403）；etcd 服务移除容器 health check，改为 runner 轮询 `/health`（`quay.io/coreos/etcd` 为 distroless，无 `/bin/sh`）；`RELEASE_PLZ_TOKEN` 从误设的 Actions variable 迁移为 secret
+  - 已知边界：PAT 过期或撤销会导致 release PR/release 失败，需轮换 secret；PAT 所有者会成为 release PR/commit 作者；首次发布版本可能由 release-plz 从 0.0.1 提升；文档安装片段统一使用 `cargo add statengine`（不写版本），由 `crates/statengine/tests/docs_versions.rs` 守护，不随发版失效；仓库已推送，首次发布尚未实跑
 - 验证状态（2026-12-10，本机）：
   - `cargo fmt --check`、`clippy -D warnings`（workspace + all-targets + 各 feature）、`cargo doc`、no_std check 全绿
   - `cargo test -p statengine-test --features trybuild,proptest`：8 个测试通过（含 trybuild/proptest 各 1）
@@ -982,7 +984,7 @@ trait Persister {
   - `SendError::NotRunning` / `EventQueueFull` 尚未产生（生命周期/队列容量后续）
   - `on_error` 既有 transition 级，也有 M24a 的 state-slot；entry/exit 失败时先运行状态自身处理器
   - 多区域同时选择时的极端交叉退出场景尚未单独建模；当前按 region 顺序执行并对已退出的选择跳过
-- 下一步：创建公开仓库、启用 Discussions/私有漏洞报告与分支保护、添加 `RELEASE_PLZ_TOKEN` 与首次发布用 `CARGO_REGISTRY_TOKEN`、推送并实跑 CI/labels/首次发布；发布后为 18 个 crate 配置 trusted publishing 并移除 cargo token。可选 actions/labeler、文档站点或 mdBook 化、更多 cookbook 示例（待排期）
+- 下一步：合并 CI/文档修复后等待 release-plz 创建 release PR；合并 release PR 完成首次发布；随后为 18 个 crate 配置 trusted publishing 并移除 cargo token。可选 actions/labeler、文档站点或 mdBook 化、更多 cookbook 示例（待排期）
 - M5b 已知边界：
   - interceptor 只拦截事件，timer 转移没有 `before_event`/`after_event`
   - interceptor 目前是只读 veto，暂无 enqueue 能力；按需在后续里程碑补

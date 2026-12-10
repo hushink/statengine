@@ -9,8 +9,8 @@ pattern. The [API guide](api.md) documents the full types.
 
 ## Test harness (`test`)
 
-```toml
-statengine = { version = "0.0.1", features = ["test"] }
+```sh
+cargo add statengine --features test
 ```
 
 ```rust
@@ -44,8 +44,8 @@ Prerequisites: none. `trybuild` and `proptest` re-exports need
 
 ## Tokio (`tokio`)
 
-```toml
-statengine = { version = "0.0.1", features = ["tokio"] }
+```sh
+cargo add statengine --features tokio
 ```
 
 The driver owns the machine and serializes sends and timer wakeups:
@@ -101,8 +101,8 @@ activities.
 
 ## Telemetry (`otel`)
 
-```toml
-statengine = { version = "0.0.1", features = ["otel"] }
+```sh
+cargo add statengine --features otel
 ```
 
 ```rust
@@ -137,8 +137,8 @@ The transition span reads `traceparent` / `tracestate` from `TransitionMeta::hea
 
 ## Authorization (`auth`)
 
-```toml
-statengine = { version = "0.0.1", features = ["auth"] }
+```sh
+cargo add statengine --features auth
 ```
 
 ```rust
@@ -158,8 +158,8 @@ for that region and does not fall back to another candidate in the same region.
 
 ## SCXML and diagrams (`scxml`)
 
-```toml
-statengine = { version = "0.0.1", features = ["scxml"] }
+```sh
+cargo add statengine --features scxml
 ```
 
 ```rust
@@ -184,8 +184,8 @@ faithfully.
 
 ## Submachines (`compose`)
 
-```toml
-statengine = { version = "0.0.1", features = ["compose"] }
+```sh
+cargo add statengine --features compose
 ```
 
 ```rust
@@ -213,8 +213,8 @@ Exit points fire once per visit to the child state.
 
 ## Journal and replay (`journal`)
 
-```toml
-statengine = { version = "0.0.1", features = ["journal", "serde"] }
+```sh
+cargo add statengine --features journal,serde
 ```
 
 ```rust
@@ -248,9 +248,10 @@ records.
 
 ## Distributed coordination (`distributed`)
 
-```toml
-statengine = { version = "0.0.1", features = ["distributed-redis"] }
-# or ["distributed-etcd"], or just ["distributed"] for InMemoryEnsemble
+```sh
+cargo add statengine --features distributed-redis
+# or: cargo add statengine --features distributed-etcd
+# or: cargo add statengine --features distributed
 ```
 
 Synchronous service:
@@ -304,8 +305,8 @@ renew removes the machine from the local service.
 
 ## Snapshot persistence backends
 
-```toml
-statengine = { version = "0.0.1", features = ["persist-redb"] }
+```sh
+cargo add statengine --features persist-redb
 # persist-redis, persist-mysql, persist-postgres, persist-mongodb, serde
 ```
 
@@ -335,8 +336,8 @@ database names via the URL.
 
 ## Typestate (`typestate`)
 
-```toml
-statengine = { version = "0.0.1", features = ["typestate"] }
+```sh
+cargo add statengine --features typestate
 ```
 
 ```rust
