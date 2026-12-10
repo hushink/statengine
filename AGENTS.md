@@ -953,7 +953,7 @@ trait Persister {
 - M43a（release-plz）已交付：
   - `release-plz.toml`：`release_always = false`（仅 release PR 合并后发布）；`semver_check = true`；release PR 标签 `type: chore` + `area: ci`；18 个 crate 全部 `version_group = "statengine"`，保持版本与 path 依赖同步
   - `.github/workflows/release.yml`：拆分为 `release-pr` 与 `release` 两个 job；`fetch-depth: 0`、`persist-credentials: false`；PR job 使用非取消 concurrency；release job 含 `id-token: write` 与 `pull-requests: read`
-  - 两个 job 均使用 `secrets.RELEASE_PLZ_TOKEN`（PAT）作为 `GITHUB_TOKEN`，使 release PR 与 release/tag 能触发其他 workflow（默认 `GITHUB_TOKEN` 不能）
+  - `release-pr` job 使用 `secrets.RELEASE_PLZ_TOKEN`（PAT），使 release PR 能触发 CI/license workflow（默认 `GITHUB_TOKEN` 不能）；`release` job 仅使用默认 `GITHUB_TOKEN`（contents write + pull-requests read + id-token write）创建 tag/GitHub release，PAT 不参与 crate 发布
   - 首次/新 crate 发布：release job 从 `cargo metadata` 动态枚举可发布 crate；任一缺失时走 `CARGO_REGISTRY_TOKEN` 自动发布（crates.io 不允许新 crate 直接用 OIDC）；全部存在时自动切换到无 token 的 trusted publishing
   - 信任发布：release job 不设置 `CARGO_REGISTRY_TOKEN` 的第二条路径；现有 crate 需配置 trusted publishing（仓库 `hushink/statengine`、workflow `release.yml`）
   - action 固定 SHA：checkout v7.0.1、dtolnay/rust-toolchain stable、release-plz/action v0.5.148
@@ -969,7 +969,7 @@ trait Persister {
   - `scripts/rust-license-files.sh`：`generate` / `check`；从根 LICENSE 复制到每个 crate，并按 crate 生成第三方 NOTICE
   - 18 个 crate 均有 `LICENSE` 与 `NOTICE`（第三方组件 + 完整许可证文本），共 36 个文件、约 2.0 MB；`cargo package --list` 确认两者进入发布包
   - `.github/workflows/licenses.yml`：`cargo-deny (bans, licenses, sources)`、每日 advisories、PR 时 LICENSE/NOTICE drift 检查
-  - `.github/workflows/licenses-sync.yml`：依赖变更后在 main 上重新生成，并用 `RELEASE_PLZ_TOKEN` 开 PR；不自动合并
+  - `.github/workflows/licenses-sync.yml`：依赖变更后在 main 上重新生成，并用 `RELEASE_PLZ_TOKEN` 开同步 PR（仅用于让 PR 触发 CI）；不自动合并
   - 验证：`cargo deny --all-features --locked --workspace check bans licenses sources`、`... check advisories` 通过；Ubuntu 上 `rust-license-files.sh check` 通过
   - 已知边界：cargo-about 对无关 graph 中的 per-crate 配置产生 warning；NOTICE 逐 crate 重复许可证文本；平台相关依赖使 Windows 本地生成可能与 Ubuntu 不同，以 CI/同步的 Ubuntu 输出为准；首次发布前尚未把 license 检查加入 required checks
 - 验证状态（2026-12-10，本机）：
