@@ -1,6 +1,7 @@
 [package]
 name = "statengine"
 description = "Single-crate facade for the statengine state machine library"
+keywords = ["state-machine", "fsm", "statemachine", "workflow", "state"]
 readme = "README.md"
 version.workspace = true
 edition.workspace = true

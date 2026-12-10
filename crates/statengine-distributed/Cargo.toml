@@ -1,6 +1,7 @@
 [package]
 name = "statengine-distributed"
 description = "Cluster ensemble coordination for statengine"
+keywords = ["state-machine", "distributed", "lease", "redis", "etcd"]
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

@@ -1,6 +1,7 @@
 [package]
 name = "statengine-macros"
 description = "Proc macros for statengine chart definitions"
+keywords = ["state-machine", "statemachine", "proc-macro", "dsl", "fsm"]
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

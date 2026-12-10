@@ -1,0 +1,62 @@
+# cargo-about configuration.
+#
+# Keep this file aligned with deny.toml:
+#   accepted                  <-> [licenses].allow
+#   targets                   <-> [graph].targets
+#   ignore-dev-dependencies   <-> [licenses].include-dev (false)
+#   ignore-build-dependencies <-> [licenses].include-build (true)
+#
+# Run through scripts/rust-license-files.sh; it calls:
+#   cargo about generate --format json --fail
+
+# Accepted licenses, in priority order. This mirrors the permissive,
+# commercial-friendly default in deny.toml. For a crate licensed
+# "MIT OR Apache-2.0", the first entry that satisfies the expression is the
+# license text reproduced in NOTICE.
+accepted = [
+    "Apache-2.0",
+    "MIT",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Zlib",
+]
+
+# Must match deny.toml [graph].targets, derived from the repository's CI
+# matrix.
+targets = [
+    "x86_64-unknown-linux-gnu",
+    "x86_64-pc-windows-msvc",
+    "aarch64-apple-darwin",
+]
+
+# Dev-dependencies are not distributed, so they are not attribution
+# obligations. Build-dependencies can contribute code to the artifact and are
+# included, matching cargo-deny's defaults.
+ignore-dev-dependencies = true
+ignore-build-dependencies = false
+
+# Per-crate additions mirror deny.toml [[licenses.exceptions]].
+[xxhash-rust]
+accepted = ["BSL-1.0"]
+
+[tiny-keccak]
+accepted = ["CC0-1.0"]
+
+[webpki-roots]
+accepted = ["CDLA-Permissive-2.0"]
+
+# Built-in clarifications for crates that package their licenses poorly.
+# Add only the entries your graph actually needs. List: cargo-about book,
+# "Workarounds" page.
+# workarounds = ["ring", "rustls", "unicode-ident"]
+
+# Explicit clarifications override everything else. Generate the checksum with
+# `cargo about clarify`; do not copy cargo-deny's clarify hash here.
+# [some-crate.clarify]
+# license = "MIT AND ISC"
+# [[some-crate.clarify.files]]
+# path = "LICENSE"
+# checksum = "<sha256>"

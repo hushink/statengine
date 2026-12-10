@@ -283,7 +283,8 @@ trait Persister {
 | M41a | GitHub PR 模板（已完成） |
 | M42a | GitHub issue 表单（已完成） |
 | M43a | release-plz（合 PR 发布 + 首次 token bootstrap + 后续信任发布）（已完成） |
-| 后续 | 远端仓库创建/推送、首次发布与 CI/labels 实跑（待排期） |
+| M44a | 许可证合规：cargo-deny/cargo-about、逐 crate LICENSE/NOTICE、CI 检查/同步（已完成） |
+| 后续 | 首次发布与 trusted publishing 实跑（待排期） |
 
 每个里程碑遵循：**Red（行为规格测试）→ Green（最小实现）→ Refactor**；测试不通过不进入下一个里程碑。
 
@@ -953,15 +954,24 @@ trait Persister {
   - `release-plz.toml`：`release_always = false`（仅 release PR 合并后发布）；`semver_check = true`；release PR 标签 `type: chore` + `area: ci`；18 个 crate 全部 `version_group = "statengine"`，保持版本与 path 依赖同步
   - `.github/workflows/release.yml`：拆分为 `release-pr` 与 `release` 两个 job；`fetch-depth: 0`、`persist-credentials: false`；PR job 使用非取消 concurrency；release job 含 `id-token: write` 与 `pull-requests: read`
   - 两个 job 均使用 `secrets.RELEASE_PLZ_TOKEN`（PAT）作为 `GITHUB_TOKEN`，使 release PR 与 release/tag 能触发其他 workflow（默认 `GITHUB_TOKEN` 不能）
-  - 首次发布：release job 查询 crates.io 上全部 18 个 crate；任一缺失时走 `CARGO_REGISTRY_TOKEN` 自动发布（crates.io 不允许新 crate 直接用 OIDC）；全部存在后自动切换到无 token 的 trusted publishing
-  - 信任发布：release job 不设置 `CARGO_REGISTRY_TOKEN` 的第二条路径；crates.io 需为每个 crate 配置 trusted publishing（仓库 `hushink/statengine`、workflow `release.yml`）
+  - 首次/新 crate 发布：release job 从 `cargo metadata` 动态枚举可发布 crate；任一缺失时走 `CARGO_REGISTRY_TOKEN` 自动发布（crates.io 不允许新 crate 直接用 OIDC）；全部存在时自动切换到无 token 的 trusted publishing
+  - 信任发布：release job 不设置 `CARGO_REGISTRY_TOKEN` 的第二条路径；现有 crate 需配置 trusted publishing（仓库 `hushink/statengine`、workflow `release.yml`）
   - action 固定 SHA：checkout v7.0.1、dtolnay/rust-toolchain stable、release-plz/action v0.5.148
   - PR 模板 Summary 增加 Conventional Commit 标题提示，供 release-plz 计算版本
   - 验证：`release-plz.toml` 可解析；18 个 package 与 `cargo metadata` 完全一致；release PR 标签存在于 labels.yml；workflow YAML 可解析；所有 action 均为 40 位 SHA；release job 具备 `id-token: write` 与 `pull-requests: read`
-  - 仓库设置要求：默认分支保护为必须 PR 合并；release PR 必须使用 merge commit（不要 squash）；Settings → Actions → General 允许 GitHub Actions 创建/批准 PR；添加 fine-grained PAT secret `RELEASE_PLZ_TOKEN`（Contents read/write + Pull requests read/write，仓库仅 `hushink/statengine`）；添加 `CARGO_REGISTRY_TOKEN` secret 供首次发布；首次成功后为 18 个 crate 配置 trusted publishing，随后可删除 cargo token secret
+  - 仓库设置要求：默认分支保护为必须 PR 合并；release PR 必须使用 merge commit（不要 squash）；Settings → Actions → General 允许 GitHub Actions 创建/批准 PR；添加 fine-grained PAT secret `RELEASE_PLZ_TOKEN`（Contents read/write + Pull requests read/write，仓库仅 `hushink/statengine`）；添加 `CARGO_REGISTRY_TOKEN` secret 供首次/新 crate 发布；**保留该 secret**（未来新增 crate 仍需 token bootstrap）；现有 18 个 crate 配置 trusted publishing
   - 仓库运维（2026-12-10）：`main` 分支保护要求 PR + 14 个 CI check（strict，管理员同样受限）；禁止 force push/删除；required conversation resolution；仅允许 merge commit（squash/rebase 已关闭）
   - CI 实跑修复（2026-12-10）：release bootstrap 的 crates.io 探测补充 `User-Agent`（默认 curl UA 返回 403）；etcd 服务移除容器 health check，改为 runner 轮询 `/health`（`quay.io/coreos/etcd` 为 distroless，无 `/bin/sh`）；`RELEASE_PLZ_TOKEN` 从误设的 Actions variable 迁移为 secret
   - 已知边界：PAT 过期或撤销会导致 release PR/release 失败，需轮换 secret；PAT 所有者会成为 release PR/commit 作者；首次发布版本可能由 release-plz 从 0.0.1 提升；文档安装片段统一使用 `cargo add statengine`（不写版本），由 `crates/statengine/tests/docs_versions.rs` 守护，不随发版失效；仓库已推送，首次发布尚未实跑
+- M44a（许可证合规）已交付：
+  - `deny.toml`：permissive allowlist；per-crate exceptions：`xxhash-rust` BSL-1.0、`tiny-keccak` CC0-1.0、`webpki-roots` CDLA-Permissive-2.0；targets 与 CI 矩阵一致（Linux x86_64 / Windows x86_64 / macOS arm64）
+  - `about.toml`：与 deny.toml 的 allowlist、targets、dev/build 依赖策略和 exceptions 对齐
+  - `scripts/rust-license-files.sh`：`generate` / `check`；从根 LICENSE 复制到每个 crate，并按 crate 生成第三方 NOTICE
+  - 18 个 crate 均有 `LICENSE` 与 `NOTICE`（第三方组件 + 完整许可证文本），共 36 个文件、约 2.0 MB；`cargo package --list` 确认两者进入发布包
+  - `.github/workflows/licenses.yml`：`cargo-deny (bans, licenses, sources)`、每日 advisories、PR 时 LICENSE/NOTICE drift 检查
+  - `.github/workflows/licenses-sync.yml`：依赖变更后在 main 上重新生成，并用 `RELEASE_PLZ_TOKEN` 开 PR；不自动合并
+  - 验证：`cargo deny --all-features --locked --workspace check bans licenses sources`、`... check advisories` 通过；Ubuntu 上 `rust-license-files.sh check` 通过
+  - 已知边界：cargo-about 对无关 graph 中的 per-crate 配置产生 warning；NOTICE 逐 crate 重复许可证文本；平台相关依赖使 Windows 本地生成可能与 Ubuntu 不同，以 CI/同步的 Ubuntu 输出为准；首次发布前尚未把 license 检查加入 required checks
 - 验证状态（2026-12-10，本机）：
   - `cargo fmt --check`、`clippy -D warnings`（workspace + all-targets + 各 feature）、`cargo doc`、no_std check 全绿
   - `cargo test -p statengine-test --features trybuild,proptest`：8 个测试通过（含 trybuild/proptest 各 1）
@@ -984,7 +994,7 @@ trait Persister {
   - `SendError::NotRunning` / `EventQueueFull` 尚未产生（生命周期/队列容量后续）
   - `on_error` 既有 transition 级，也有 M24a 的 state-slot；entry/exit 失败时先运行状态自身处理器
   - 多区域同时选择时的极端交叉退出场景尚未单独建模；当前按 region 顺序执行并对已退出的选择跳过
-- 下一步：合并 CI/文档修复后等待 release-plz 创建 release PR；合并 release PR 完成首次发布；随后为 18 个 crate 配置 trusted publishing 并移除 cargo token。可选 actions/labeler、文档站点或 mdBook 化、更多 cookbook 示例（待排期）
+- 下一步：合并许可证/关键词 PR（含动态 bootstrap 检查）后，release-plz 会更新 release PR；合并 release PR 完成 0.0.1 首次发布；随后为现有 18 个 crate 配置 trusted publishing；保留 `CARGO_REGISTRY_TOKEN` 供未来新增 crate 使用。可选 actions/labeler、文档站点或 mdBook 化、更多 cookbook 示例（待排期）
 - M5b 已知边界：
   - interceptor 只拦截事件，timer 转移没有 `before_event`/`after_event`
   - interceptor 目前是只读 veto，暂无 enqueue 能力；按需在后续里程碑补

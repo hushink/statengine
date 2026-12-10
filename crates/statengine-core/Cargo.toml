@@ -1,6 +1,7 @@
 [package]
 name = "statengine-core"
 description = "Core state machine engine for statengine"
+keywords = ["state-machine", "fsm", "statemachine", "workflow", "no-std"]
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

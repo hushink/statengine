@@ -1,6 +1,7 @@
 [package]
 name = "statengine-test"
 description = "Test harness and scenario plans for statengine"
+keywords = ["state-machine", "statemachine", "testing", "test-harness", "fsm"]
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
