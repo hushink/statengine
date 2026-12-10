@@ -20,15 +20,14 @@
 
 ## 2. 安装
 
-```toml
-[dependencies]
-statengine = "0"
+```sh
+cargo add statengine
 ```
 
 默认 feature 为 `std` 与 `macros`。按需添加适配器：
 
-```toml
-statengine = { version = "0", features = ["serde", "tokio"] }
+```sh
+cargo add statengine --features serde,tokio
 ```
 
 ## 3. 可直接运行的订单流程

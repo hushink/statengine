@@ -560,8 +560,8 @@ assert_eq!(machine.state(), Some(&State::Running));
 
 ## 8. `no_std`
 
-```toml
-statengine = { version = "0", default-features = false, features = ["no_std", "macros"] }
+```sh
+cargo add statengine --no-default-features --features no_std,macros
 ```
 
 `no_std + alloc` 可用：core 模型/builder/运行时、事件、timer、持久化 trait、
