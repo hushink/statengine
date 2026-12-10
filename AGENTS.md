@@ -283,7 +283,8 @@ trait Persister {
 | M41a | GitHub PR 模板（已完成） |
 | M42a | GitHub issue 表单（已完成） |
 | M43a | release-plz（合 PR 发布 + 首次 token bootstrap + 后续信任发布）（已完成） |
-| 后续 | 远端仓库创建/推送、首次发布与 CI/labels 实跑（待排期） |
+| M44a | 许可证合规：cargo-deny/cargo-about、逐 crate LICENSE/NOTICE、CI 检查/同步（已完成） |
+| 后续 | 首次发布与 trusted publishing 实跑（待排期） |
 
 每个里程碑遵循：**Red（行为规格测试）→ Green（最小实现）→ Refactor**；测试不通过不进入下一个里程碑。
 
@@ -962,6 +963,15 @@ trait Persister {
   - 仓库运维（2026-12-10）：`main` 分支保护要求 PR + 14 个 CI check（strict，管理员同样受限）；禁止 force push/删除；required conversation resolution；仅允许 merge commit（squash/rebase 已关闭）
   - CI 实跑修复（2026-12-10）：release bootstrap 的 crates.io 探测补充 `User-Agent`（默认 curl UA 返回 403）；etcd 服务移除容器 health check，改为 runner 轮询 `/health`（`quay.io/coreos/etcd` 为 distroless，无 `/bin/sh`）；`RELEASE_PLZ_TOKEN` 从误设的 Actions variable 迁移为 secret
   - 已知边界：PAT 过期或撤销会导致 release PR/release 失败，需轮换 secret；PAT 所有者会成为 release PR/commit 作者；首次发布版本可能由 release-plz 从 0.0.1 提升；文档安装片段统一使用 `cargo add statengine`（不写版本），由 `crates/statengine/tests/docs_versions.rs` 守护，不随发版失效；仓库已推送，首次发布尚未实跑
+- M44a（许可证合规）已交付：
+  - `deny.toml`：permissive allowlist；per-crate exceptions：`xxhash-rust` BSL-1.0、`tiny-keccak` CC0-1.0、`webpki-roots` CDLA-Permissive-2.0；targets 与 CI 矩阵一致（Linux x86_64 / Windows x86_64 / macOS arm64）
+  - `about.toml`：与 deny.toml 的 allowlist、targets、dev/build 依赖策略和 exceptions 对齐
+  - `scripts/rust-license-files.sh`：`generate` / `check`；从根 LICENSE 复制到每个 crate，并按 crate 生成第三方 NOTICE
+  - 18 个 crate 均有 `LICENSE` 与 `NOTICE`（第三方组件 + 完整许可证文本），共 36 个文件、约 2.0 MB；`cargo package --list` 确认两者进入发布包
+  - `.github/workflows/licenses.yml`：`cargo-deny (bans, licenses, sources)`、每日 advisories、PR 时 LICENSE/NOTICE drift 检查
+  - `.github/workflows/licenses-sync.yml`：依赖变更后在 main 上重新生成，并用 `RELEASE_PLZ_TOKEN` 开 PR；不自动合并
+  - 验证：`cargo deny --all-features --locked --workspace check bans licenses sources`、`... check advisories` 通过；Ubuntu 上 `rust-license-files.sh check` 通过
+  - 已知边界：cargo-about 对无关 graph 中的 per-crate 配置产生 warning；NOTICE 逐 crate 重复许可证文本；平台相关依赖使 Windows 本地生成可能与 Ubuntu 不同，以 CI/同步的 Ubuntu 输出为准；首次发布前尚未把 license 检查加入 required checks
 - 验证状态（2026-12-10，本机）：
   - `cargo fmt --check`、`clippy -D warnings`（workspace + all-targets + 各 feature）、`cargo doc`、no_std check 全绿
   - `cargo test -p statengine-test --features trybuild,proptest`：8 个测试通过（含 trybuild/proptest 各 1）
