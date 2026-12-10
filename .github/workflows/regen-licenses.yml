@@ -1,6 +1,8 @@
 name: Regenerate license artifacts (temporary)
 
 on:
+  push:
+    branches: [chore/license-compliance]
   workflow_dispatch:
 
 permissions:
