@@ -48,22 +48,21 @@ jobs:
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable branch
 
       # crates.io cannot bootstrap a brand-new crate with OIDC: trusted
-      # publishing only works after each crate exists. Until every crate is on
-      # crates.io, publish with a one-time CARGO_REGISTRY_TOKEN. Once they all
-      # exist, the trusted-publishing path takes over automatically.
+      # publishing only works after each crate exists. Keep CARGO_REGISTRY_TOKEN
+      # for bootstrapping new crates; once every workspace crate exists, the
+      # trusted-publishing path takes over automatically.
       - name: Check crates.io bootstrap state
         id: registry
         shell: bash
         run: |
           missing=0
-          for crate in \
-            statengine-core statengine-macros statengine-serde statengine-test \
-            statengine-tokio statengine-otel statengine-auth statengine-scxml \
-            statengine-compose statengine-journal statengine-distributed \
-            statengine-persist-redb statengine-persist-redis \
-            statengine-persist-mysql statengine-persist-postgres \
-            statengine-persist-mongodb statengine-typestate statengine
-          do
+          mapfile -t crates < <(
+            cargo metadata --no-deps --locked --format-version 1 |
+              jq -r '.packages[]
+                | select(.publish == null or (.publish | index("crates-io")))
+                | .name'
+          )
+          for crate in "${crates[@]}"; do
             status=$(curl -s -o /dev/null -w "%{http_code}" \
               -A "statengine-release-ci (https://github.com/hushink/statengine)" \
               "https://crates.io/api/v1/crates/$crate")
@@ -77,13 +76,13 @@ jobs:
             esac
           done
           if [ "$missing" -eq 1 ]; then
-            echo "first_release=true" >> "$GITHUB_OUTPUT"
+            echo "bootstrap=true" >> "$GITHUB_OUTPUT"
           else
-            echo "first_release=false" >> "$GITHUB_OUTPUT"
+            echo "bootstrap=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Publish first release with a crates.io token
-        if: steps.registry.outputs.first_release == 'true'
+      - name: Publish new crates with a crates.io token
+        if: steps.registry.outputs.bootstrap == 'true'
         uses: release-plz/action@66b324fd6c72d05d2a08568492ecdd62bfb8a62b # v0.5.148
         with:
           command: release
@@ -93,7 +92,7 @@ jobs:
           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
 
       - name: Publish with crates.io trusted publishing
-        if: steps.registry.outputs.first_release == 'false'
+        if: steps.registry.outputs.bootstrap == 'false'
         uses: release-plz/action@66b324fd6c72d05d2a08568492ecdd62bfb8a62b # v0.5.148
         with:
           command: release
