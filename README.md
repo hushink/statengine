@@ -23,10 +23,12 @@ Depend on the `statengine` facade. The `statengine-*` crates are implementation 
 
 ```toml
 [dependencies]
-statengine = { version = "0.0.1", features = ["serde", "tokio"] }
+statengine = { version = "0", features = ["serde", "tokio"] }
 ```
 
 The default features are `std` and `macros`. Enable adapters only when you need them; `full` turns on everything except the `test-trybuild` and `test-proptest` extras.
+
+The `0` requirement matches every pre-1.0 release, so this snippet stays valid across releases; `cargo add statengine` selects the latest compatible version.
 
 ## Quickstart
 
@@ -195,7 +197,7 @@ Full contracts, error types, and adapter APIs are in the [API guide](https://git
 The core engine builds without `std` (it still needs `alloc`):
 
 ```toml
-statengine = { version = "0.0.1", default-features = false, features = ["no_std", "macros"] }
+statengine = { version = "0", default-features = false, features = ["no_std", "macros"] }
 ```
 
 In `no_std` builds there is no default clock, no `StateMachine::new` / `uninitialized` / `restore`, and no service layer. Provide a `Clock` implementation and use the clock-taking constructors: `new_with_clock`, `uninitialized_with_clock`, `restore_with_clock`, `MachineFactory::build_with_clock`. `Instant` becomes a monotonic, `Duration`-based type supplied by your clock.

@@ -23,10 +23,12 @@
 
 ```toml
 [dependencies]
-statengine = { version = "0.0.1", features = ["serde", "tokio"] }
+statengine = { version = "0", features = ["serde", "tokio"] }
 ```
 
 默认 feature 为 `std` 与 `macros`。按需启用适配器；`full` 会启用除 `test-trybuild`、`test-proptest` 以外的全部 feature。
+
+`0` 版本要求匹配所有 pre-1.0 版本，因此该片段不会随发版失效；`cargo add statengine` 会选择最新的兼容版本。
 
 ## 快速开始
 
@@ -195,7 +197,7 @@ machine.send(Ev::Start).expect("send succeeds");
 核心引擎可在无 `std` 环境构建（仍需要 `alloc`）：
 
 ```toml
-statengine = { version = "0.0.1", default-features = false, features = ["no_std", "macros"] }
+statengine = { version = "0", default-features = false, features = ["no_std", "macros"] }
 ```
 
 `no_std` 下没有默认时钟、`StateMachine::new` / `uninitialized` / `restore` 与 service 层。请自行实现 `Clock`，并使用带时钟的构造：`new_with_clock`、`uninitialized_with_clock`、`restore_with_clock`、`MachineFactory::build_with_clock`。`Instant` 变为由时钟提供的、基于 `Duration` 的单调时间类型。

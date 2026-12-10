@@ -9,7 +9,7 @@
 ## 测试工具（`test`）
 
 ```toml
-statengine = { version = "0.0.1", features = ["test"] }
+statengine = { version = "0", features = ["test"] }
 ```
 
 ```rust
@@ -42,7 +42,7 @@ let report = plan.run([
 ## Tokio（`tokio`）
 
 ```toml
-statengine = { version = "0.0.1", features = ["tokio"] }
+statengine = { version = "0", features = ["tokio"] }
 ```
 
 driver 拥有机器并串行化 send 与 timer 唤醒：
@@ -98,7 +98,7 @@ service.release(lease, true).await?;
 ## Telemetry（`otel`）
 
 ```toml
-statengine = { version = "0.0.1", features = ["otel"] }
+statengine = { version = "0", features = ["otel"] }
 ```
 
 ```rust
@@ -133,7 +133,7 @@ transition span 从 `TransitionMeta::headers` 读取 `traceparent` / `tracestate
 ## 授权（`auth`）
 
 ```toml
-statengine = { version = "0.0.1", features = ["auth"] }
+statengine = { version = "0", features = ["auth"] }
 ```
 
 ```rust
@@ -153,7 +153,7 @@ let machine = machine.with_authorizer(authorizer);
 ## SCXML 与图（`scxml`）
 
 ```toml
-statengine = { version = "0.0.1", features = ["scxml"] }
+statengine = { version = "0", features = ["scxml"] }
 ```
 
 ```rust
@@ -177,7 +177,7 @@ transition 与 DOCTYPE 会被拒绝。choice/junction/fork/join 导出为占位 
 ## Submachine（`compose`）
 
 ```toml
-statengine = { version = "0.0.1", features = ["compose"] }
+statengine = { version = "0", features = ["compose"] }
 ```
 
 ```rust
@@ -205,7 +205,7 @@ let child = host.exit();
 ## Journal 与 replay（`journal`）
 
 ```toml
-statengine = { version = "0.0.1", features = ["journal", "serde"] }
+statengine = { version = "0", features = ["journal", "serde"] }
 ```
 
 ```rust
@@ -239,7 +239,7 @@ println!("replayed={}", outcome.events_replayed());
 ## 分布式协调（`distributed`）
 
 ```toml
-statengine = { version = "0.0.1", features = ["distributed-redis"] }
+statengine = { version = "0", features = ["distributed-redis"] }
 # 或 ["distributed-etcd"]，或仅 ["distributed"] 使用 InMemoryEnsemble
 ```
 
@@ -294,7 +294,7 @@ service.release(&MachineId::new("order-1"), true).await?;
 ## 快照持久化后端
 
 ```toml
-statengine = { version = "0.0.1", features = ["persist-redb"] }
+statengine = { version = "0", features = ["persist-redb"] }
 # persist-redis、persist-mysql、persist-postgres、persist-mongodb、serde
 ```
 
@@ -323,7 +323,7 @@ Redis key 以传入 prefix 命名空间化。凭据与数据库名通过 URL 提
 ## Typestate（`typestate`）
 
 ```toml
-statengine = { version = "0.0.1", features = ["typestate"] }
+statengine = { version = "0", features = ["typestate"] }
 ```
 
 ```rust

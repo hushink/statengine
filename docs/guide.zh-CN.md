@@ -22,13 +22,13 @@
 
 ```toml
 [dependencies]
-statengine = "0.0.1"
+statengine = "0"
 ```
 
 默认 feature 为 `std` 与 `macros`。按需添加适配器：
 
 ```toml
-statengine = { version = "0.0.1", features = ["serde", "tokio"] }
+statengine = { version = "0", features = ["serde", "tokio"] }
 ```
 
 ## 3. 可直接运行的订单流程

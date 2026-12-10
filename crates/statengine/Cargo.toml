@@ -29,6 +29,7 @@ statengine-persist-mongodb = { version = "0.0.1", path = "../statengine-persist-
 statengine-typestate = { version = "0.0.1", path = "../statengine-typestate", optional = true }
 
 [dev-dependencies]
+semver.workspace = true
 serde.workspace = true
 tempfile.workspace = true
 tokio = { workspace = true, features = ["test-util"] }

@@ -10,7 +10,7 @@ pattern. The [API guide](api.md) documents the full types.
 ## Test harness (`test`)
 
 ```toml
-statengine = { version = "0.0.1", features = ["test"] }
+statengine = { version = "0", features = ["test"] }
 ```
 
 ```rust
@@ -45,7 +45,7 @@ Prerequisites: none. `trybuild` and `proptest` re-exports need
 ## Tokio (`tokio`)
 
 ```toml
-statengine = { version = "0.0.1", features = ["tokio"] }
+statengine = { version = "0", features = ["tokio"] }
 ```
 
 The driver owns the machine and serializes sends and timer wakeups:
@@ -102,7 +102,7 @@ activities.
 ## Telemetry (`otel`)
 
 ```toml
-statengine = { version = "0.0.1", features = ["otel"] }
+statengine = { version = "0", features = ["otel"] }
 ```
 
 ```rust
@@ -138,7 +138,7 @@ The transition span reads `traceparent` / `tracestate` from `TransitionMeta::hea
 ## Authorization (`auth`)
 
 ```toml
-statengine = { version = "0.0.1", features = ["auth"] }
+statengine = { version = "0", features = ["auth"] }
 ```
 
 ```rust
@@ -159,7 +159,7 @@ for that region and does not fall back to another candidate in the same region.
 ## SCXML and diagrams (`scxml`)
 
 ```toml
-statengine = { version = "0.0.1", features = ["scxml"] }
+statengine = { version = "0", features = ["scxml"] }
 ```
 
 ```rust
@@ -185,7 +185,7 @@ faithfully.
 ## Submachines (`compose`)
 
 ```toml
-statengine = { version = "0.0.1", features = ["compose"] }
+statengine = { version = "0", features = ["compose"] }
 ```
 
 ```rust
@@ -214,7 +214,7 @@ Exit points fire once per visit to the child state.
 ## Journal and replay (`journal`)
 
 ```toml
-statengine = { version = "0.0.1", features = ["journal", "serde"] }
+statengine = { version = "0", features = ["journal", "serde"] }
 ```
 
 ```rust
@@ -249,7 +249,7 @@ records.
 ## Distributed coordination (`distributed`)
 
 ```toml
-statengine = { version = "0.0.1", features = ["distributed-redis"] }
+statengine = { version = "0", features = ["distributed-redis"] }
 # or ["distributed-etcd"], or just ["distributed"] for InMemoryEnsemble
 ```
 
@@ -305,7 +305,7 @@ renew removes the machine from the local service.
 ## Snapshot persistence backends
 
 ```toml
-statengine = { version = "0.0.1", features = ["persist-redb"] }
+statengine = { version = "0", features = ["persist-redb"] }
 # persist-redis, persist-mysql, persist-postgres, persist-mongodb, serde
 ```
 
@@ -336,7 +336,7 @@ database names via the URL.
 ## Typestate (`typestate`)
 
 ```toml
-statengine = { version = "0.0.1", features = ["typestate"] }
+statengine = { version = "0", features = ["typestate"] }
 ```
 
 ```rust

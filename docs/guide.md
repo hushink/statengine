@@ -25,13 +25,13 @@ synchronous core. The core never performs I/O.
 
 ```toml
 [dependencies]
-statengine = "0.0.1"
+statengine = "0"
 ```
 
 The defaults are `std` and `macros`. Add features for the adapters you use:
 
 ```toml
-statengine = { version = "0.0.1", features = ["serde", "tokio"] }
+statengine = { version = "0", features = ["serde", "tokio"] }
 ```
 
 ## 3. A workflow you can run
