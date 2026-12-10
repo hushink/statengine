@@ -1,6 +1,7 @@
 [package]
 name = "statengine-persist-mysql"
 description = "MySQL-backed snapshot persister for statengine"
+keywords = ["state-machine", "statemachine", "persistence", "mysql", "snapshot"]
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

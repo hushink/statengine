@@ -1,6 +1,7 @@
 [package]
 name = "statengine-scxml"
 description = "SCXML, Mermaid, and DOT export for statengine charts"
+keywords = ["state-machine", "statemachine", "scxml", "mermaid", "graphviz"]
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

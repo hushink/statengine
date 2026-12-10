@@ -1,6 +1,7 @@
 [package]
 name = "statengine-auth"
 description = "Authorization hooks for statengine"
+keywords = ["state-machine", "statemachine", "authorization", "auth", "rbac"]
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

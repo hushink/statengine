@@ -1,6 +1,7 @@
 [package]
 name = "statengine-otel"
 description = "Tracing, metrics, and health telemetry for statengine"
+keywords = ["state-machine", "statemachine", "opentelemetry", "tracing", "metrics"]
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

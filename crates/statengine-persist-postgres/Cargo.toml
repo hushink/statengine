@@ -1,6 +1,7 @@
 [package]
 name = "statengine-persist-postgres"
 description = "PostgreSQL-backed snapshot persister for statengine"
+keywords = ["state-machine", "statemachine", "persistence", "postgres", "snapshot"]
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

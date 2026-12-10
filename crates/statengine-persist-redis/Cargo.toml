@@ -1,6 +1,7 @@
 [package]
 name = "statengine-persist-redis"
 description = "Redis-backed snapshot persister for statengine"
+keywords = ["state-machine", "statemachine", "persistence", "redis", "snapshot"]
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

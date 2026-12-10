@@ -1,6 +1,7 @@
 [package]
 name = "statengine-persist-redb"
 description = "redb-backed snapshot persister for statengine"
+keywords = ["state-machine", "statemachine", "persistence", "redb", "snapshot"]
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

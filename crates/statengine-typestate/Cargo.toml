@@ -1,6 +1,7 @@
 [package]
 name = "statengine-typestate"
 description = "Typestate facade for statengine runtime machines"
+keywords = ["state-machine", "statemachine", "typestate", "type-safety", "fsm"]
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

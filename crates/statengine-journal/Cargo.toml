@@ -1,6 +1,7 @@
 [package]
 name = "statengine-journal"
 description = "Event journal and replay harness for statengine"
+keywords = ["state-machine", "statemachine", "journal", "event-sourcing", "replay"]
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

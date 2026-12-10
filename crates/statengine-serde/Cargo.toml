@@ -1,6 +1,7 @@
 [package]
 name = "statengine-serde"
 description = "Serde support and file persistence for statengine"
+keywords = ["state-machine", "statemachine", "serde", "snapshot", "serialization"]
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

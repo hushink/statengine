@@ -1,6 +1,7 @@
 [package]
 name = "statengine-compose"
 description = "Runtime submachine composition for statengine"
+keywords = ["state-machine", "statemachine", "submachine", "composition", "workflow"]
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

@@ -1,6 +1,7 @@
 [package]
 name = "statengine-tokio"
 description = "Tokio adapters for statengine"
+keywords = ["state-machine", "statemachine", "tokio", "async", "timer"]
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
